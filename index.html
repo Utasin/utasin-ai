@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10251e">
+<title>UTASIN AI — Threads Content Studio</title>
+<style>
+:root{--ink:#17231e;--muted:#718078;--green:#173b2c;--mint:#dff3e8;--lime:#b8edc9;--line:#e7ece8;--paper:#f6f8f6;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+button,textarea,select{font:inherit}.shell{min-height:100vh;display:flex}.side{width:248px;background:#10251e;color:#f5fff8;padding:24px 17px;display:flex;flex-direction:column;gap:28px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;letter-spacing:-.5px}.logo{width:39px;height:39px;border-radius:13px;background:#dff3e8;color:#173b2c;display:grid;place-items:center;font-size:21px}.brand small{display:block;color:#9cb3a5;font-size:9px;letter-spacing:1.7px;font-weight:600}.navlabel{color:#8ca397;text-transform:uppercase;font-size:10px;letter-spacing:1.5px;padding:0 10px;margin-bottom:7px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#c5d4cb;text-align:left;padding:11px 12px;border-radius:10px;display:flex;gap:11px;align-items:center;cursor:pointer}.nav button.active,.nav button:hover{background:#234333;color:white}.nav .ico{width:20px;text-align:center}.sidebottom{margin-top:auto;border-top:1px solid #2b4438;padding-top:16px;color:#9cb3a5;font-size:12px}.user{display:flex;gap:10px;align-items:center;margin-top:12px;color:white}.avatar{width:34px;height:34px;border-radius:50%;background:#dff3e8;color:#173b2c;display:grid;place-items:center;font-weight:800}.main{flex:1;min-width:0}.top{height:70px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px}.crumb{font-size:13px;color:var(--muted)}.topright{display:flex;align-items:center;gap:12px}.plan{font-size:11px;background:#f0f5f1;border:1px solid var(--line);padding:6px 10px;border-radius:99px;color:#486253}.content{max-width:1050px;margin:auto;padding:38px 34px 60px}.eyebrow{color:#538568;font-size:11px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}.hero{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;margin-bottom:26px}.hero h1{font-size:clamp(27px,4vw,38px);line-height:1.12;letter-spacing:-1.3px;margin:8px 0}.hero p{color:var(--muted);margin:8px 0;max-width:570px}.usage{background:white;border:1px solid var(--line);border-radius:15px;padding:13px 15px;min-width:165px}.usage strong{font-size:20px}.usage small{display:block;color:var(--muted);font-size:11px}.bar{height:5px;background:#edf1ed;border-radius:9px;margin-top:9px;overflow:hidden}.bar span{display:block;width:25%;height:100%;background:#6ba982;border-radius:9px}.layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(240px,.75fr);gap:18px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:21px;box-shadow:0 5px 20px #173b2c08}.panel h2{font-size:16px;margin:0 0 4px;letter-spacing:-.3px}.sub{font-size:12px;color:var(--muted);margin:0 0 19px}.fieldlabel{font-size:12px;font-weight:750;display:block;margin:16px 0 8px}.topic{width:100%;min-height:104px;resize:vertical;border:1px solid #dfe7e1;border-radius:11px;padding:12px;outline:none}.topic:focus,select:focus{border-color:#75a98a;box-shadow:0 0 0 3px #dff3e8}.styles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.style{border:1px solid #e2e9e4;background:#fff;border-radius:10px;padding:10px 8px;text-align:left;cursor:pointer;font-size:12px;color:#33483b}.style span{display:block;font-size:18px;margin-bottom:3px}.style.selected{background:#edf8f1;border-color:#6fa985;color:#214d35}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:12px}select{width:100%;border:1px solid #dfe7e1;border-radius:10px;padding:11px;background:white;color:var(--ink);outline:none}.primary{width:100%;border:0;border-radius:11px;background:#173b2c;color:white;padding:13px 16px;font-weight:750;margin-top:20px;cursor:pointer}.primary:hover{background:#24543c}.primary:disabled{opacity:.65;cursor:wait}.note{font-size:10px;color:#87948c;text-align:center;margin:9px 0 0}.result{min-height:255px;background:#fbfcfb;border:1px dashed #d7e1da;border-radius:12px;padding:15px;white-space:pre-wrap;font-size:13px;color:#435148}.empty{text-align:center;padding:45px 10px;color:#829087}.empty b{display:block;color:#4c5c52;margin:8px 0 3px}.resulthead{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px}.copy{border:1px solid #dfe7e1;background:white;border-radius:8px;padding:7px 10px;font-size:11px;cursor:pointer}.tip{background:#edf7f0;border:1px solid #d8ecdf;border-radius:13px;padding:15px;margin-top:16px}.tip strong{font-size:12px}.tip p{font-size:11px;color:#62756a;margin:5px 0 0}.foot{font-size:11px;color:#98a39c;text-align:center;margin-top:30px}.mobilebrand{display:none}
+@media(max-width:800px){.side{width:70px;padding:18px 10px;align-items:center}.brand .word,.navlabel,.nav button .label,.sidebottom .userinfo{display:none}.brand{justify-content:center}.nav{width:100%}.nav button{justify-content:center;padding:12px 4px}.sidebottom{width:100%;text-align:center}.user{justify-content:center}.top{padding:0 18px}.content{padding:27px 18px 45px}.layout{grid-template-columns:1fr}.hero{flex-direction:column}.usage{width:100%}}
+@media(max-width:480px){.side{display:none}.top{height:58px}.mobilebrand{display:flex;align-items:center;gap:8px;font-weight:800}.mobilebrand .logo{width:30px;height:30px;font-size:16px;border-radius:9px}.content{padding:24px 14px 40px}.panel{padding:17px}.styles{grid-template-columns:repeat(2,1fr)}.twocol{grid-template-columns:1fr}.hero h1{font-size:29px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="side">
+  <div class="brand"><div class="logo">✳</div><div class="word">UTASIN AI<small>THREADS CONTENT STUDIO</small></div></div>
+  <div><div class="navlabel">Workspace</div><nav class="nav">
+    <button class="active"><span class="ico">✎</span><span class="label">Buat Utas</span></button>
+    <button onclick="demoNotice()"><span class="ico">◷</span><span class="label">Riwayat</span></button>
+    <button onclick="demoNotice()"><span class="ico">◇</span><span class="label">Paket & Kuota</span></button>
+  </nav></div>
+  <div><div class="navlabel">Pengaturan</div><nav class="nav"><button onclick="demoNotice()"><span class="ico">⚙</span><span class="label">Profil</span></button><button onclick="demoNotice()"><span class="ico">?</span><span class="label">Pusat Bantuan</span></button></nav></div>
+  <div class="sidebottom">Ruang kreatifmu<div class="user"><div class="avatar">U</div><div class="userinfo">Pengguna Demo<br><span style="font-size:10px">Paket Free</span></div></div></div>
+</aside>
+<main class="main">
+  <header class="top"><div class="mobilebrand"><div class="logo">✳</div> UTASIN AI</div><div class="crumb">Workspace / <b style="color:#263b2e">Buat Utas</b></div><div class="topright"><span class="plan">✦ Paket Free</span><span style="font-size:19px">◉</span></div></header>
+  <section class="content">
+    <div class="hero">
+      <div><div class="eyebrow">AI writing studio</div><h1>Ide sederhana,<br>jadi utas yang berkesan.</h1><p>Temukan kata-kata yang terasa dekat, memancing rasa penasaran, dan terdengar seperti manusia sungguhan.</p></div>
+      <div class="usage"><small>Sisa kuota demo</small><strong>3 / 3</strong><div class="bar"><span></span></div><small style="margin-top:6px">Contoh tampilan paket</small></div>
+    </div>
+    <div class="layout">
+      <section class="panel">
+        <h2>Buat konten baru</h2><p class="sub">Ceritakan ide yang ingin kamu sampaikan.</p>
+        <label class="fieldlabel" for="topic">Apa topik utasmu?</label>
+        <textarea id="topic" class="topic" placeholder="Contoh: Tentang seseorang yang selalu terlihat kuat, padahal sedang lelah..."></textarea>
+        <div class="fieldlabel">Pilih karakter tulisan</div>
+        <div class="styles">
+          <button class="style selected" data-style="Deep & Emotional"><span>♡</span>Deep & Emotional</button>
+          <button class="style" data-style="Savage & Menohok"><span>⚡</span>Savage & Menohok</button>
+          <button class="style" data-style="Receh & Humor"><span>☻</span>Receh & Humor</button>
+          <button class="style" data-style="Pancing Interaksi"><span>☏</span>Pancing Interaksi</button>
+          <button class="style" data-style="Storytelling"><span>▤</span>Storytelling</button>
+          <button class="style" data-style="Affiliate"><span>◇</span>Affiliate</button>
+        </div>
+        <div class="twocol">
+          <div><label class="fieldlabel" for="length">Format utas</label><select id="length"><option>1 paragraf pendek</option><option>3 paragraf</option><option>5 paragraf</option><option>Utas bersambung</option></select></div>
+          <div><label class="fieldlabel" for="tone">Gaya bahasa</label><select id="tone"><option>Gue – lo</option><option>Aku – kamu</option><option>Netral dan santai</option></select></div>
+        </div>
+        <button class="primary" id="generate">✦  Buat utas (mode demo)</button>
+        <p class="note">Prototipe tampilan — belum terhubung ke AI sungguhan.</p>
+      </section>
+      <aside>
+        <section class="panel">
+          <div class="resulthead"><div><h2>Hasil tulisan</h2><p class="sub" style="margin:3px 0 0">Pratinjau kontenmu</p></div><button class="copy" id="copy" disabled>Salin teks</button></div>
+          <div class="result" id="result"><div class="empty">✧<b>Ruang ide masih kosong</b>Masukkan topik dan tekan tombol buat utas.</div></div>
+        </section>
+        <div class="tip"><strong>✦ Tips dari UTASIN</strong><p>Mulai dari satu perasaan yang spesifik. Tulisan yang terasa jujur biasanya lebih mudah membuat orang berhenti scrolling.</p></div>
+      </aside>
+    </div>
+    <div class="foot">UTASIN AI · Your words. Their attention. · Prototype v0.1</div>
+  </section>
+</main>
+</div>
+<script>
+let selected='Deep & Emotional', last='';
+document.querySelectorAll('.style').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.style').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');selected=b.dataset.style}));
+function demoNotice(){alert('Fitur ini akan diaktifkan pada tahap pengembangan berikutnya.')}
+document.getElementById('generate').addEventListener('click',()=>{
+ const topic=document.getElementById('topic').value.trim();
+ if(!topic){alert('Tulis topik utasmu dulu, bro.');return}
+ const tone=document.getElementById('tone').value, len=document.getElementById('length').value;
+ let opening='';
+ if(selected==='Deep & Emotional') opening=`Kadang yang paling melelahkan bukan keadaan, tapi harus terlihat baik-baik saja di tengah semuanya.\n\n`;
+ else if(selected==='Savage & Menohok') opening=`Ada satu hal yang perlu diingat: tidak semua yang kamu pertahankan memang pantas dipertahankan.\n\n`;
+ else if(selected==='Receh & Humor') opening=`Hidup kadang punya cara sendiri buat bercanda. Kita yang jadi bahan lawakannya. 😭\n\n`;
+ else if(selected==='Pancing Interaksi') opening=`Pernah nggak kamu mengalami hal yang kelihatannya sederhana, tapi ternyata kepikiran sampai berhari-hari?\n\n`;
+ else if(selected==='Storytelling') opening=`Awalnya kupikir ini cuma hal biasa. Sampai akhirnya ada satu kejadian yang bikin aku melihat semuanya dengan cara berbeda.\n\n`;
+ else opening=`Jujur, kadang masalah kecil bisa bikin hari terasa berantakan. Dan mungkin kita semua pernah ada di posisi itu.\n\n`;
+ const pronoun=tone==='Gue – lo'?'gue dan lo':tone==='Aku – kamu'?'aku dan kamu':'kita';
+ let body=`Tentang ini: ${topic}.\n\nMungkin setiap orang punya cara masing-masing untuk menghadapinya. Ada yang memilih cerita, ada yang diam, ada juga yang tetap menjalani hari seolah tidak terjadi apa-apa.\n\nPada akhirnya, ${pronoun} nggak harus selalu punya jawaban hari ini. Kadang cukup jujur mengakui apa yang sedang dirasakan.\n\nKalau kamu pernah ada di posisi ini, bagian mana yang paling kamu pahami?`;
+ if(len==='1 paragraf pendek') body=`${opening}${topic}. Kadang kita cuma butuh ruang untuk memahami apa yang sedang terjadi, tanpa harus buru-buru menjelaskan semuanya kepada orang lain.`;
+ else if(len==='3 paragraf') body=`${opening}${topic}.\n\nSetiap orang punya cerita dan cara bertahan yang berbeda. Nggak semua hal harus dijelaskan, dan nggak semua perasaan harus disembunyikan.\n\n${tone==='Gue – lo'?'Lo':'Kamu'} pernah merasakan hal serupa?`;
+ else if(len==='5 paragraf') body=`${opening}${body}`;
+ else body=`${opening}1/ ${topic}.\n\n2/ Kadang kita terlalu sibuk mencari alasan, sampai lupa mendengarkan apa yang sebenarnya kita rasakan.\n\n3/ Tidak semua perjalanan punya jawaban cepat. Beberapa hal memang perlu waktu.\n\n4/ Pelan-pelan juga tetap sebuah kemajuan.\n\n5/ Kalau kamu punya cerita serupa, boleh cerita di sini.`;
+ last=body;document.getElementById('result').textContent=body;document.getElementById('copy').disabled=false;
+});
+document.getElementById('copy').addEventListener('click',async()=>{if(!last)return;try{await navigator.clipboard.writeText(last);document.getElementById('copy').textContent='Tersalin ✓'}catch(e){alert('Pilih dan salin teks hasil secara manual.')}});
+</script>
+</body></html>
